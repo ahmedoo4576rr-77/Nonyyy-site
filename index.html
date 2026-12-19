@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nony Site</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #12090c;
+      --bg-soft: #1d0e14;
+      --card: rgba(38, 17, 25, 0.78);
+      --border: rgba(235, 184, 168, 0.2);
+      --rose: #e8b4a6;
+      --rose-strong: #d48c7a;
+      --text: #f7ece9;
+      --muted: #c9b0aa;
+      --paper: #ffffff;
+      --paper-text: #1c1316;
+      --paper-muted: #5b4d52;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(138, 36, 58, 0.35), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(212, 140, 122, 0.16), transparent 42%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 55%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    .container {
+      width: min(920px, 92vw);
+      margin: 0 auto;
+      padding: 36px 0 96px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      color: var(--rose);
+      text-transform: uppercase;
+    }
+
+    .date-tag {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 68px 12px 52px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--rose);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.4rem, 7vw, 4.2rem);
+      font-weight: 600;
+      line-height: 1.12;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto 36px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .counter {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .unit {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 10px;
+      backdrop-filter: blur(10px);
+    }
+
+    .unit strong {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(1.5rem, 4vw, 2.3rem);
+      color: var(--rose);
+      line-height: 1.1;
+    }
+
+    .unit span {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .section {
+      margin-top: 64px;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.75rem;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .frame {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .frame img,
+    .frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .frame.is-missing .fallback {
+      display: flex;
+    }
+
+    .love-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      text-align: center;
+    }
+
+    .love-toggle-btn {
+      background: rgba(232, 180, 166, 0.14);
+      color: var(--rose);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-family: "Inter", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .love-toggle-btn:hover {
+      background: rgba(232, 180, 166, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .love-panel {
+      display: none;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      font-size: 1.02rem;
+      line-height: 1.9;
+      text-align: right;
+      font-family: "Cairo", "Inter", sans-serif;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .love-panel.open {
+      display: block;
+    }
+
+    .letter-white {
+      background: var(--paper);
+      color: var(--paper-text);
+      border-radius: 24px;
+      padding: clamp(28px, 6vw, 48px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      font-family: "Cairo", "Inter", sans-serif;
+    }
+
+    .letter-white .label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--paper-muted);
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    .letter-white h2 {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      margin-bottom: 18px;
+      text-align: right;
+    }
+
+    .letter-white p {
+      color: var(--paper-text);
+      font-size: 1.04rem;
+      line-height: 1.9;
+      text-align: right;
+    }
+
+    .secret-wrap {
+      margin-top: 64px;
+      text-align: center;
+    }
+
+    .heart-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--rose);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .heart-btn:hover {
+      transform: scale(1.06);
+      border-color: var(--rose-strong);
+      background: rgba(212, 140, 122, 0.18);
+    }
+
+    .secret-caption {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .secret-note {
+      display: none;
+      margin: 26px auto 0;
+      max-width: 640px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px;
+      text-align: right;
+      font-family: "Cairo", "Inter", sans-serif;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .secret-note.open {
+      display: block;
+    }
+
+    .secret-note h3 {
+      color: var(--rose);
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .secret-note p {
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 720px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+      .frame {
+        aspect-ratio: 4 / 5;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Nony Site</div>
+      <div class="date-tag">Since April 9, 2026</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">A Private Corner For You</div>
+      <h1>for nonyyy</h1>
+      <p>Every quiet hour since April 9, 2026 has felt a little warmer, steadier, and more worth remembering because you are in it.</p>
+
+      <div class="counter" aria-label="Time together">
+        <div class="unit"><strong id="days">0</strong><span>Days</span></div>
+        <div class="unit"><strong id="hours">00</strong><span>Hours</span></div>
+        <div class="unit"><strong id="minutes">00</strong><span>Minutes</span></div>
+        <div class="unit"><strong id="seconds">00</strong><span>Seconds</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Frames We Kept</h2>
+      <div class="gallery">
+        <div class="frame" id="frame-1">
+          <img src="1797552890232.jpg" alt="Memory one" onerror="markMissing('frame-1')" />
+          <label class="fallback">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="M21 15l-5-5L5 21" />
+            </svg>
+            <span>Add 1797552890232.jpg.</span>
+            <input type="file" accept="image/*" hidden onchange="previewMedia(event, 'frame-1', 'img')" />
+          </label>
+        </div>
+
+        <div class="frame" id="frame-2">
+          <img src="Snapchat-1863129027.jpg" alt="Memory two" onerror="markMissing('frame-2')" />
+          <label class="fallback">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="M21 15l-5-5L5 21" />
+            </svg>
+            <span>Add Snapchat-1863129027.jpg</span>
+            <input type="file" accept="image/*" hidden onchange="previewMedia(event, 'frame-2', 'img')" />
+          </label>
+        </div>
+
+        <div class="frame" id="frame-3">
+          <video src="Snapchat-1489371075.mp4" controls muted loop playsinline onerror="markMissing('frame-3')"></video>
+          <label class="fallback">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Add Snapchat-1489371075.mp4.</span>
+            <input type="file" accept="video/*" hidden onchange="previewMedia(event, 'frame-3', 'video')" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">❤️</h2>
+      <div class="love-box">
+        <button class="love-toggle-btn" type="button" onclick="toggleLoveThings()">
+          Things I Adore About You
+        </button>
+        <div class="love-panel" id="lovePanel" dir="rtl">
+          <p>
+            أنا كل حاجة فيكي بتعجبني ومالية عيني، بس لو حابة تعرفي بعمق يعني بحب فيكي حنيتك وطيبتك عليا عشان لقيت في حضنك دفا ملقتوش في حد. بحب عينيكي، بحس إن أنا بدوب لما ببص في عينك وروحي بتروح ليكي غصب عني. بحب طريقة كلامك ودلعك عليا، ببقى نفسي أدلع فيكي طول العمر وقدام أي حد. بحب شفايفك فعلاً، بعشق شفايفك، ويوم لما بطلت السجاير مبقتش عارف أبطل شفايفك؛ مش أول شفايف تبوسني بس أول شفايف أنا أبوسها. بحب أوي كده بحب جسمك أوي سواء كنتي رفيعة، تخينة، قصيرة، طويلة، خاسة ولا لأ. بحبك عشان إنتي حنين اللي بحبها من ساعة ما شوفتها، بتعجبيني في كل حالاتك.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <article class="letter-white" dir="rtl">
+        <div class="label">First Note</div>
+        <h2>اللي نفسي تعرفيه</h2>
+        <p>
+          بصي يا حنين أنا بقالي ساعات بعمل في حاجة زي كده عشان تبسطك، عشان فرحتك عندي بالدنيا وما فيها، ورب العزة بطير من الفرحة لما بتبقي مبسوطة وبتوجع ساعات لما بشوفك بتعيطي. ولو بتشوفيها دلوقتي وعرفت أسعدك — ودي أكبر أمنية ليا هي سعادتك — فإنا بنجح في الحاجة اللي بعملها عشانك عشان تفتخري بيا وتشوفيني أحسن راجل في الدنيا. أنا مبحبش قدك ولا عمري هحب قدك في يوم، مفيش واحدة هتعرف تملأ مكانك ولا تخليني أشوفها ربع الشوفة اللي شوفتهالك. حنين أنا بعشقك فعلاً، 254 يوم سوا ولا يوم بطلت أحبك ولا حبك قل في مرة، 254 يوم كل يوم بحبك عن اللي قبله لحد ما بقيت زي العبيط في حبك، متعلق بيكي وبكلامك ودلعك وبتصرفاتك، حتى غلطاتك بعشق غلطاتك، بعشق الوقت اللي بعلمك فيه الصح من الغلط. بشوفك بنتي ومهما نبعد تبقي عارفة إن أنا راجعلها تاني، عشان قبل ما أشوفك بنتي بشوفك بيتي، ومش التاني، بشوفك بيتي الأولاني يا حنين. بقيت بجري عليكي قبل ما أجري على حد تاني، مبحبش أشوفك بتعيطي خالص، أكتر حاجة ممكن تضايقني هي دمعتك. يا حنين أنا مش حكيت لأمي وأختي عليكي، يا حنين أنا حكيت لعيلتي كلها، عيلتي كلها بقوا عارفين بعد ما كانوا عارفين إن أحمد مبيثبتش مع واحدة وكل شوية مع واحدة شكل، بقوا عارفين إن أحمد مختفي فين؛ مختفي بيكلم حنين، مشغول في إيه؛ مشغول مع حنين، بقوا عارفين إن حنين جت ظبطت دنيا أحمد وعدلته وخليته مبقاش بيبص على بنت غيرها في غيابها ووجودها. كلمة بحبك قليلة في حقك يا حنين.
+        </p>
+      </article>
+    </section>
+
+    <section class="secret-wrap">
+      <button class="heart-btn" type="button" aria-label="Reveal second note" onclick="toggleSecret()">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+      </button>
+      <div class="secret-caption">Tap For The Second Note</div>
+
+      <div class="secret-note" id="secretNote" dir="rtl">
+        <h3>دايماً هتفضلي نوني ليا وبس</h3>
+        <p>
+          مش هقدر أوعدك غير إن أنا هفضل معاكي طول العمر في الحلو والوحش، عشان إنتي أجمل حب وأحسن رزق اترزقت بيه، وهفضل جنبك وهسندك على طول ومش هزعلك تاني وهطمنك على قد ما أقدر في كل مرة ما بينا.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const startDate = new Date(2026, 3, 9, 0, 0, 0);
+
+    function updateCounter() {
+      const now = new Date();
+      const diff = Math.max(0, now - startDate);
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById("days").textContent = String(days);
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    function markMissing(frameId) {
+      const frame = document.getElementById(frameId);
+      if (frame) frame.classList.add("is-missing");
+    }
+
+    function previewMedia(event, frameId, type) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const frame = document.getElementById(frameId);
+      const url = URL.createObjectURL(file);
+
+      if (type === "img") {
+        const img = frame.querySelector("img");
+        img.src = url;
+      } else {
+        const video = frame.querySelector("video");
+        video.src = url;
+        video.play().catch(() => {});
+      }
+      frame.classList.remove("is-missing");
+    }
+
+    function toggleLoveThings() {
+      document.getElementById("lovePanel").classList.toggle("open");
+    }
+
+    function toggleSecret() {
+      document.getElementById("secretNote").classList.toggle("open");
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+</body>
+</html>
